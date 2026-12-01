@@ -9,7 +9,11 @@ MAINLINE_EXYNOS542X_COMMON_PATH := device/mainline/exynos542x-common
 
 include device/mainline/exynos-common/BoardConfigMainlineExynosCommon.mk
 
-TARGET_CPU_VARIANT := cortex-a15
+# Userspace is tuned for cortex-a9 on purpose: -mcpu only changes
+# scheduling for ARMv7 and A9 code runs fine on the A15/A7, while Soong keys
+# every native intermediate on the CPU variant.  Sharing the variant with
+# exynos441x-common reuses the whole native build between the two families.
+TARGET_CPU_VARIANT := cortex-a9
 TARGET_BOARD_PLATFORM := exynos5
 
 # RAM at 0x20000000; lk2nd forces the same kernel/ramdisk/tags addresses
